@@ -1,0 +1,136 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #f7f7f7, #eaeaea);
+    margin: 0;
+    color: #333;
+}
+
+
+.auth-links {
+    display: flex;
+    gap: 1rem;
+}
+
+
+main {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+    margin-bottom: 2rem;
+}
+
+.section h2 {
+    border-bottom: 2px solid #1f2f56;
+    padding-bottom: 0.5rem;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+label {
+    width: 150px;
+    margin-right: 1rem;
+    font-weight: bold;
+}
+
+input, select {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.btn {
+    background-color: #1f2f56;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background-color: #3a4b79;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger {
+    background-color: #c82333;
+}
+
+.btn-danger:hover {
+    background-color: #a71d2a;
+}
+
+.objection-list {
+    margin-top: 1rem;
+    list-style-type: none;
+    padding: 0;
+}
+
+.objection-list li {
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.objection-list li:hover {
+    background-color: #e0e0e0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.student-list {
+    margin-top: 1rem;
+    list-style-type: none;
+    padding: 0;
+}
+
+.student-list li {
+    background-color: #f0f0f0;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.student-list li button {
+    margin-left: 10px;
+    background-color: #1f2f56;
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.student-list li button:hover {
+    background-color: #3a4b79;
+}
+
+.status-record {
+    margin-left: 20px;
+    color: #007bff;
+    cursor: pointer;
+}

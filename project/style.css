@@ -1,0 +1,140 @@
+@charset "UTF-8";
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #f7f7f7, #eaeaea);
+    margin: 0;
+    color: #333;
+}
+
+header {
+    background-color: #1f2f56;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.auth-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    background-color: #293b6e;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.auth-links a:hover {
+    background-color: #4b5b92;
+}
+
+main {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+label {
+    width: 100px;
+    margin-right: 1rem;
+    font-weight: bold;
+}
+
+input, select {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[disabled] {
+    background-color: #eaeaea;
+    color: #666;
+}
+
+.btn {
+    align-self: center;
+    background-color: #1f2f56;
+    color: white;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background-color: #3a4b79;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger {
+    background-color: #c82333;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #a71d2a;
+}
+
+.section-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1f2f56;
+    color: white;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+    cursor: pointer;
+}
+
+.section-link:hover {
+    background-color: #3a4b79;
+    transform: translateY(-3px);
+}
+
+.section-link i {
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.section-link:hover i {
+    transform: rotate(360deg);
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #1f2f56;
+    color: white;
+    position: relative;
+    margin-top: 3rem;
+}
+
+.hidden {
+    display: none;
+}

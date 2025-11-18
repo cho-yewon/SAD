@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>출결 이의 신청</title>
+    <link rel="stylesheet" href="navbar.css">
+    <style>
+        body {
+            background-color: #f0f0f0; 
+            color: #333333; 
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            height: 100vh; /* 전체 화면 높이 설정 */
+            justify-content: flex-start; /* 상단에서 시작 */
+        }
+        header {
+            background-color: #000000; 
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #ffffff; 
+            margin: 0; 
+        }
+        .dispute-form {
+            max-width: 600px;
+            width: 100%; 
+            padding: 20px;
+            background-color: #ffffff; 
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 20px; /* 상단 여백 추가 */
+            margin-left: 10px; 
+            margin-right: 10px; 
+        }
+        button {
+            background-color: #000000; 
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            width: 100%; 
+            margin-top: 20px; 
+        }
+        button:hover {
+            background-color: #444444; 
+        }
+        label {
+            display: block; 
+            margin-bottom: 10px; 
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>출결 이의 신청</h1>
+</header>
+<div class="navbar">
+    <a href="student_subject.html">수강 신청</a>
+    <a href="appealFrom.html">출석조회</a>
+    <a href="report.html">보고서</a>
+    <a href="appealTo.html">이의 신청</a>
+    <a href="setting.html">사용자 설정</a>
+</div>
+<div class="dispute-form">
+    <h3>출결 이의 신청</h3>
+
+    <!-- 수업 선택 -->
+    <label for="class-select">수업 선택:</label>
+    <select id="class-select">
+        <option value="" disabled selected>과목을 선택하세요</option>
+    </select>
+
+    <!-- 날짜 선택 -->
+    <label for="date-select">출석 날짜 선택:</label>
+    <select id="date-select">
+        <option value="" disabled selected>먼저 과목을 선택하세요</option>
+    </select>
+
+    <!-- 이의 신청 유형 -->
+    <label><input type="radio" name="dispute-type" value="attendance-error"> 출석 오류</label>
+    <label><input type="radio" name="dispute-type" value="sick-leave"> 병결 신청</label>
+    <label><input type="radio" name="dispute-type" value="other"> 기타</label>
+
+    <!-- 이의 신청 내용 -->
+    <textarea id="dispute-text" placeholder="이의할 내용을 입력하세요." rows="4" cols="50"></textarea>
+
+    <!-- 제출 버튼 -->
+    <button id="submit-dispute">이의 신청</button>
+    <div id="confirmation-message" style="display: none;">이의 신청이 완료되었습니다.</div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const studentId = 5;
+    const classSelect = document.getElementById('class-select');
+    const dateSelect = document.getElementById('date-select');
+    const submitButton = document.getElementById('submit-dispute');
+    const disputeText = document.getElementById('dispute-text');
+    const confirmationMessage = document.getElementById('confirmation-message');
+
+    // 과목 불러오기
+    async function loadSubjects() {
+        try {
+            const response = await fetch(`/api/my-subjects?student_id=${studentId}`);
+            if (!response.ok) throw new Error('수강 과목 데이터를 가져오는 데 실패했습니다.');
+
+            const subjects = await response.json();
+            classSelect.innerHTML = '<option value="" disabled selected>과목을 선택하세요</option>';
+            subjects.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject.subject_id;
+                option.textContent = subject.name;
+                classSelect.appendChild(option);
+            });
+        } catch (error) {
+            console.error('Error loading subjects:', error);
+        }
+    }
+
+    // 출석 날짜 불러오기
+async function loadAttendanceDates(subjectId) {
+    try {
+        // 새로운 API 호출
+        const response = await fetch(`/api/attendance/dates?subject_id=${subjectId}&student_id=${studentId}`);
+        console.log("API 호출 상태:", response.status); // 디버깅 로그
+
+        if (!response.ok) throw new Error('출석 데이터를 가져오는 데 실패했습니다.');
+
+        const dates = await response.json();
+        console.log("받은 날짜 데이터:", dates); // 받은 데이터 확인
+
+        // 드롭다운 초기화 및 데이터 추가
+        dateSelect.innerHTML = '<option value="" disabled selected>날짜를 선택하세요</option>';
+        dates.forEach(record => {
+            const option = document.createElement('option');
+            option.value = record.class_date;
+            option.textContent = record.class_date;
+            dateSelect.appendChild(option);
+        });
+
+        if (dates.length === 0) {
+            alert("해당 과목에 대한 출석 데이터가 없습니다.");
+        }
+    } catch (error) {
+        dateSelect.innerHTML = '<option value="" disabled selected>날짜를 선택하세요</option>'
+        console.error('Error loading attendance dates:', error);
+    }
+}
+
+
+    // 과목 선택 시 날짜 불러오기
+    classSelect.addEventListener('change', () => {
+        const subjectId = classSelect.value;
+        loadAttendanceDates(subjectId);
+    });
+
+    // 이의 신청 제출
+    submitButton.addEventListener('click', async () => {
+    const subjectId = classSelect.value;
+    const date = dateSelect.value;
+    const reason = disputeText.value;
+    const appealStatus = 'pending'; // 기본 상태값 설정
+
+    if (!subjectId || !date || !reason) {
+        alert('모든 필드를 입력해주세요.');
+        return;
+    }
+
+    const data = {
+        student_id: studentId,
+        subject_id: subjectId,
+        class_date: date,
+        appeal_reason: reason,
+        appeal_status: appealStatus, // 기본값 전송
+    };
+
+    try {
+        const response = await fetch('/api/attendance/appeals', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+            confirmationMessage.style.display = 'block';
+            setTimeout(() => {
+                confirmationMessage.style.display = 'none';
+            }, 3000);
+        } else {
+            alert('이의 신청 중 오류가 발생했습니다.');
+        }
+    } catch (error) {
+        console.error('Error submitting appeal:', error);
+    }
+});
+
+
+    loadSubjects();
+});
+
+</script>
+
+</body>
+</html>

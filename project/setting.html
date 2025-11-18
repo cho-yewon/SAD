@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사용자 설정</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navbar.css">
+	<script src="script.js"></script>
+</head>
+<body>
+    <header>
+        <h1>사용자 설정</h1>
+    </header>
+    <div class="navbar">
+        <a href="student_subject.html">수강 신청</a>
+        <a href="appealFrom.html">출석조회</a>
+        <a href="report.html">보고서</a>
+        <a href="appealTo.html">이의 신청</a>
+        <a href="setting.html">사용자 설정</a>
+    </div>
+    <main>
+        <div class="section-link" data-target="update-info">
+            <span>개인 정보 수정</span>
+            <i class="fas fa-user-edit"></i>
+        </div>
+        <div class="section-link" data-target="set-notification">
+            <span>알림 설정</span>
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="section-link" data-target="delete-account">
+            <span>회원 탈퇴</span>
+            <i class="fas fa-user-times"></i>
+        </div>
+       </main>
+
+        <main id="update-info" class="setting-section hidden">
+        <h2>개인 정보 수정</h2>
+        <form action="/update-info" method="post">
+            <div class="form-group">
+                <label for="name">이름:</label>
+                <input type="text" id="name" name="name" value="홍길동" disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="email">이메일:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone_no">전화번호:</label>
+                <input type="text" id="phone_no" name="phone_no" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">새 비밀번호:</label>
+                <input type="password" id="password" name="password">
+            </div>
+
+            <button type="submit" class="btn">수정하기</button>
+        </form>
+    </main>
+
+    <main id="set-notification" class="setting-section hidden">
+        <h2>알림 설정</h2>
+        <form action="/set-notification" method="post">
+            <div class="form-group">
+                <label for="push_notification">푸시 알림:</label>
+                <select id="push_notification" name="push_notification">
+                    <option value="on">켜기</option>
+                    <option value="off">끄기</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email_notification">이메일 알림:</label>
+                <select id="email_notification" name="email_notification">
+                    <option value="on">켜기</option>
+                    <option value="off">끄기</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">저장하기</button>
+        </form>
+    </main>
+    <main id="delete-account" class="setting-section hidden">
+        <h2>회원 탈퇴</h2>
+        <p>계정을 완전히 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</p>
+        <form action="/delete-account" method="post">
+            <div class="form-group">
+                <label for="confirm">"탈퇴"를 입력하여 확인:</label>
+                <input type="text" id="confirm" name="confirm" required>
+            </div>
+
+            <button type="submit" class="btn btn-danger">회원 탈퇴</button>
+        </form>
+    </main>
+</body>
+</html>

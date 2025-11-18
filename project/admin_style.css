@@ -1,0 +1,130 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom right, #f7f7f7, #eaeaea);
+    margin: 0;
+    color: #333;
+}
+
+/* 네비게이션 바 스타일 */
+.navbar {
+    display: flex;
+    justify-content: center;
+    background-color: #2c3e50;
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* 각 링크 스타일 */
+.navbar a {
+    text-decoration: none;
+    color: #ecf0f1;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 20px;
+    margin: 0 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 링크 호버 효과 */
+.navbar a:hover {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+/* 현재 활성화된 링크 */
+.navbar a.active {
+    background-color: #2980b9;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+
+header {
+    background-color: #1f2f56;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.auth-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    background-color: #293b6e;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.auth-links a:hover {
+    background-color: #4b5b92;
+}
+
+main {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+    margin-bottom: 2rem;
+}
+
+.section h2 {
+    border-bottom: 2px solid #1f2f56;
+    padding-bottom: 0.5rem;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+label {
+    width: 150px;
+    margin-right: 1rem;
+    font-weight: bold;
+}
+
+input, select {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.btn {
+    background-color: #1f2f56;
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    background-color: #3a4b79;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-danger {
+    background-color: #c82333;
+}
+
+.btn-danger:hover {
+    background-color: #a71d2a;
+}
+
+

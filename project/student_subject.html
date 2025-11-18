@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수강 신청 - 출석 관리 시스템</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navbar.css">
+    <script src="student_subject.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>수강 신청</h1>
+    </header>
+    <div class="navbar">
+        <a href="student_subject.html">수강 신청</a>
+        <a href="appealFrom.html">출석조회</a>
+        <a href="report.html">보고서</a>
+        <a href="appealTo.html">이의 신청</a>
+        <a href="setting.html">사용자 설정</a>
+    </div>
+    <main>
+        <div class="registration-container">
+            <label for="subject-select">수업 선택:</label>
+            <select id="subject-select">
+                <!-- 서버에서 과목 목록이 동적으로 추가됩니다. -->
+            </select>
+            <button id="register-button">수강 신청</button>
+            <div id="registration-result" style="margin-top: 10px;"></div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학생 관리 - 출석 관리 시스템</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="teacherStyle.css">
+    <style>
+        .header-container {
+    display: flex;
+    justify-content: space-between; /* 제목과 버튼을 양쪽 끝에 배치 */
+    align-items: center; /* 수직 정렬 */
+    background-color: #f8f9fa; /* 배경색 */
+    padding: 15px 20px; /* 여백 */
+    border-bottom: 2px solid #ddd; /* 구분선 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 그림자 효과 */
+}
+
+.header-container h1 {
+    margin: 0; /* 기본 여백 제거 */
+    font-size: 24px; /* 제목 크기 */
+    color: #333; /* 텍스트 색상 */
+}
+
+/* 로그아웃 버튼 스타일 */
+.logout-button {
+    padding: 10px 20px; /* 버튼 크기 */
+    font-size: 16px; /* 텍스트 크기 */
+    font-weight: bold; /* 텍스트 굵게 */
+    color: white; /* 텍스트 색상 */
+    background-color: #f44336; /* 배경색 */
+    border: none; /* 테두리 제거 */
+    border-radius: 5px; /* 둥근 모서리 */
+    cursor: pointer; /* 마우스 포인터 변경 */
+    transition: all 0.3s ease; /* 부드러운 전환 효과 */
+}
+
+.logout-button:hover {
+    background-color: #d32f2f; /* 호버 시 배경색 */
+    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.2); /* 호버 시 그림자 */
+}
+
+.logout-button:active {
+    transform: scale(0.95); /* 클릭 시 살짝 축소 */
+}
+
+/* 링크 스타일 (기존 스타일 재사용 가능) */
+.auth-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.auth-links a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.auth-links a:hover {
+    background-color: #007bff;
+    color: white;
+    border-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.auth-links a:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>교사 페이지 - 출석 관리 시스템</h1>
+            <div class="auth-links">
+                <a href="teacherAttendance.html">출석 관리</a>
+                <a href="teacherSubject.html">과목 생성</a>
+                <a href="teacherAppeals.html">이의 신청 처리</a>
+                <a href="teacherStudentManagemenet.html">수강 신청 관리</a>
+            </div>
+            <button class="logout-button">로그아웃</button>
+        </div>
+    </header>
+    <h2>학생 관리</h2>
+    <form id="subjectSelectForm">
+        <label for="subject">과목 선택:</label>
+        <select id="subject" required>
+            <!-- JavaScript를 통해 과목 목록이 동적으로 추가됩니다. -->
+        </select>
+        <button type="button" onclick="loadStudentRequests()">학생 요청 보기</button>
+    </form>
+
+    <div id="studentRequestList" style="margin-top: 1rem;">
+        <!-- 학생 요청 목록이 여기에 테이블 형식으로 표시됩니다. -->
+    </div>
+
+    <script defer>
+        const studentId = 5;
+        // 서버에서 과목 목록을 불러오기
+        fetch('http://localhost:3000/api/subjects', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            const subjectSelect = document.getElementById('subject');
+            data.forEach(subject => {
+                const option = document.createElement('option');
+                option.value = subject.subject_id;
+                option.textContent = subject.name;
+                subjectSelect.appendChild(option);
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching subjects:', error);
+        });
+
+        // 학생 요청 불러오기
+        function loadStudentRequests() {
+            const subjectId = document.getElementById('subject').value;
+
+            console.log(`Loading student requests for subject_id: ${subjectId}`); // 디버깅 로그
+
+            fetch(`http://localhost:3000/api/student_requests?subject_id=${subjectId}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch student requests: ${response.statusText}`);
+                }
+                return response.json();
+            })
+            .then((data) => {
+                console.log('Received student requests:', data); // 응답 데이터 확인
+                const studentRequestList = document.getElementById('studentRequestList');
+                studentRequestList.innerHTML = '';
+
+                if (data.length === 0) {
+                    studentRequestList.innerHTML = '<p>승인 대기 중인 학생 요청이 없습니다.</p>';
+                    return;
+                }
+
+                let table = `<table class="request-table">
+                                <thead>
+                                    <tr>
+                                        <th>학생 이름</th>
+                                        <th>요청 상태</th>
+                                        <th>액션</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+
+                data.forEach((request) => {
+                    table += `<tr>
+                                <td>${request.username}</td>
+                                <td id="status-${request.id}">${request.status}</td>
+                                <td>
+                                    <button class="btn" onclick="approveRequest(${request.id})">승인</button>
+                                    <button class="btn btn-danger" onclick="rejectRequest(${request.id})">거부</button>
+                                </td>
+                            </tr>`;
+                });
+
+                table += `</tbody></table>`;
+                studentRequestList.innerHTML = table;
+            })
+            .catch((error) => {
+                console.error('Error fetching student requests:', error);
+                document.getElementById('studentRequestList').innerHTML =
+                    '<p>학생 요청을 불러오는 중 오류가 발생했습니다.</p>';
+            });
+        }
+
+
+        // 학생 요청 승인하기
+        function approveRequest(requestId) {
+            console.log(`승인 요청을 보냅니다: ${requestId}`); // 디버그 로그 추가
+            fetch(`http://localhost:3000/api/student_requests/${requestId}/approve`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Failed to approve request: ${response.statusText}`);
+                }
+                return response.text();
+            })
+            .then(() => {
+                document.getElementById(`status-${requestId}`).innerText = '승인됨';
+                alert('학생 요청이 승인되었습니다.');
+                loadContent('teacherStudentManagemenet.html');
+            })
+            .catch((error) => {
+                console.error('Error approving request:', error);
+                //alert('승인 처리 중 오류가 발생했습니다.');
+            });
+        }
+
+        // 학생 요청 거부하기
+        function rejectRequest(requestId) {
+            fetch(`http://localhost:3000/api/student_requests/${requestId}/reject`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Failed to reject request: ${response.statusText}`);
+                }
+                return response.text();
+            })
+            .then(() => {
+                document.getElementById(`status-${requestId}`).innerText = '거부됨';
+                alert('학생 요청이 거부되었습니다.');
+                loadContent('teacherStudentManagemenet.html');
+            })
+            .catch((error) => {
+                console.error('Error rejecting request:', error);
+                //alert('거부 처리 중 오류가 발생했습니다.');
+            });
+        }
+    </script>
+</body>
+</html>

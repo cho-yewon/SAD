@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그 및 감사 - 출석 관리 시스템</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="admin_style.css">
+</head>
+<body>
+    <header>
+        <h1>관리자 페이지 - 출석 관리 시스템</h1>
+        <div class="navbar">
+            <a href="admin_management.html">사용자 관리</a>
+            <a href="admin_request_management.html">요청 접수</a>
+            <a href="admin_logs.html">로그 및 감사</a>
+        </div>
+    </header>
+    <main>
+        <section class="section">
+            <h2>로그 및 감사</h2>
+            <div class="form-group">
+                <label for="log-type">로그 종류:</label>
+                <select id="log-type" name="log-type">
+                    <option value="attendance">출석 기록 변경</option>
+                    <option value="objection">이의 신청 처리</option>
+                </select>
+                <button type="button" class="btn" onclick="viewLogs()">조회</button>
+            </div>
+            <div id="log-results" style="margin-top: 1rem;">
+                <!-- 조회된 로그가 여기에 표시됨 -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 출석 관리 시스템. All rights reserved.</p>
+    </footer>
+
+    <script src="logs.js"></script>
+</body>
+</html>

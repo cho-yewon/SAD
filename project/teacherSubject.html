@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>과목 생성 - 출석 관리 시스템</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="teacherStyle.css">
+    <style>
+        .header-container {
+    display: flex;
+    justify-content: space-between; /* 제목과 버튼을 양쪽 끝에 배치 */
+    align-items: center; /* 수직 정렬 */
+    background-color: #f8f9fa; /* 배경색 */
+    padding: 15px 20px; /* 여백 */
+    border-bottom: 2px solid #ddd; /* 구분선 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 그림자 효과 */
+}
+
+.header-container h1 {
+    margin: 0; /* 기본 여백 제거 */
+    font-size: 24px; /* 제목 크기 */
+    color: #333; /* 텍스트 색상 */
+}
+
+/* 로그아웃 버튼 스타일 */
+.logout-button {
+    padding: 10px 20px; /* 버튼 크기 */
+    font-size: 16px; /* 텍스트 크기 */
+    font-weight: bold; /* 텍스트 굵게 */
+    color: white; /* 텍스트 색상 */
+    background-color: #f44336; /* 배경색 */
+    border: none; /* 테두리 제거 */
+    border-radius: 5px; /* 둥근 모서리 */
+    cursor: pointer; /* 마우스 포인터 변경 */
+    transition: all 0.3s ease; /* 부드러운 전환 효과 */
+}
+
+.logout-button:hover {
+    background-color: #d32f2f; /* 호버 시 배경색 */
+    box-shadow: 0 4px 8px rgba(211, 47, 47, 0.2); /* 호버 시 그림자 */
+}
+
+.logout-button:active {
+    transform: scale(0.95); /* 클릭 시 살짝 축소 */
+}
+
+/* 링크 스타일 (기존 스타일 재사용 가능) */
+.auth-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.auth-links a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #007bff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.auth-links a:hover {
+    background-color: #007bff;
+    color: white;
+    border-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+.auth-links a:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>교사 페이지 - 출석 관리 시스템</h1>
+            <div class="auth-links">
+                <a href="teacherAttendance.html">출석 관리</a>
+                <a href="teacherSubject.html">과목 생성</a>
+                <a href="teacherAppeals.html">이의 신청 처리</a>
+                <a href="teacherStudentManagemenet.html">수강 신청 관리</a>
+            </div>
+            <button class="logout-button">로그아웃</button>
+        </div>
+    </header>
+    <h2>과목 생성</h2>
+    <form id="subjectCreationForm">
+        <label for="subjectName">과목 이름:</label>
+        <input type="text" id="subjectName" required>
+        <br>
+        <label for="subjectDescription">과목 설명:</label>
+        <textarea id="subjectDescription" rows="4" required></textarea>
+        <br>
+        <button type="submit">과목 생성</button>
+    </form>
+
+    <div id="subjectCreationResult"></div>
+
+    <script>
+        document.getElementById('subjectCreationForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const subjectName = document.getElementById('subjectName').value;
+            const subjectDescription = document.getElementById('subjectDescription').value;
+            const creatorId = 6 // 로그인된 사용자 ID (예: 1)
+
+            // 과목 생성 요청 전송
+            fetch('http://localhost:3000/api/subject_requests', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ creator_id: creatorId, subject_name: subjectName, subject_description: subjectDescription }),
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('과목 생성 요청 중 오류가 발생했습니다.');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    document.getElementById('subjectCreationResult').textContent = '과목 생성 요청이 완료되었습니다.';
+                })
+                .catch(error => {
+                    console.error('Error creating subject request:', error);
+                    document.getElementById('subjectCreationResult').textContent = '요청 중 오류가 발생했습니다.';
+                });
+        });
+
+    </script>
+</body>
+</html>
